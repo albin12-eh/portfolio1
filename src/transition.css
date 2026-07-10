@@ -1,0 +1,61 @@
+/* src/transition.css â€” append/import alongside index.css.
+   Styles for the section wipe overlay. */
+
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 250; /* above content + scanlines, below the boot loader (300) */
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 clamp(var(--sp-4), 6vw, var(--sp-24));
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Fine scanline texture rendered on top of the amber field. */
+.wipe-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    oklch(0% 0 0 / 0.14) 0px,
+    oklch(0% 0 0 / 0.14) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+.wipe-label {
+  position: relative;
+  font-family: var(--mono);
+  font-size: clamp(1.1rem, 3.5vw, 2rem);
+  font-weight: 500;
+  color: var(--bg);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wipe-caret {
+  color: oklch(30% 0.08 60);
+}
+
+.wipe-blink {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  background: var(--bg);
+  vertical-align: -0.12em;
+  animation: blink 1s steps(2) infinite;
+}
+
+/* Reduced-motion fallback: a calm dark veil, no sweep. */
+.wipe-reduced {
+  background: oklch(14% 0.008 65 / 0.9);
+}

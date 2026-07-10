@@ -1,0 +1,76 @@
+/* src/sound-toggle.css â€” import alongside index.css */
+
+.sound-toggle {
+  position: fixed;
+  right: clamp(var(--sp-4), 5vw, var(--sp-8));
+  bottom: var(--sp-6);
+  z-index: 130;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  min-width: 42px;
+  padding: clamp(8px, 1.6vw, 12px) clamp(10px, 2vw, 14px);
+  font-family: var(--mono);
+  font-size: clamp(0.68rem, 1.3vw, 0.72rem);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: oklch(16.5% 0.01 65 / 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-quart), border-color 0.3s var(--ease-quart),
+    background 0.3s var(--ease-quart);
+}
+
+.sound-toggle:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.sound-toggle[aria-pressed='true'] {
+  color: var(--amber);
+  border-color: var(--amber-deep);
+}
+
+.sound-toggle svg {
+  display: block;
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .sound-toggle {
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sound-toggle {
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    padding: 9px;
+    gap: 6px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 460px) {
+  .sound-toggle span {
+    display: none;
+  }
+  .sound-toggle {
+    width: 40px;
+    padding: 8px;
+    gap: 0;
+  }
+}
