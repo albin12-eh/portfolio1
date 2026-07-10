@@ -13,7 +13,7 @@ import react from '@vitejs/plugin-react';
 //
 // The workflow sets GH_PAGES=true, so we switch the base automatically.
 // Change "portfolio" to your actual repository name.
-const REPO = 'portfolio';
+const REPO = 'portfolio1';
 const isGithubPages = process.env.GH_PAGES === 'true';
 
 export default defineConfig({
