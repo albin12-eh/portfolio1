@@ -48,8 +48,13 @@ export default function Hero({ booted }: Props) {
         <MagneticButton href="#work" className="btn solid">
           <Terminal />view_work()
         </MagneticButton>
-        <MagneticButton href="/src/media/albinresume.pdf" className="btn ghost" download="albinresume.pdf">
-          <Download />download_resume
+        <MagneticButton
+          href={`${import.meta.env.BASE_URL}albinresume.pdf`}
+          className="btn ghost"
+          download="albinresume.pdf"
+        >
+          <Download />
+          download_resume
         </MagneticButton>
         <MagneticButton href="#contact" className="btn ghost">
           <Mail />get_in_touch

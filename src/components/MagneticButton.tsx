@@ -4,7 +4,7 @@ interface Props {
   children: ReactNode;
   href: string;
   className?: string;
-  download?: string;
+  download?: boolean | string;
   target?: string;
   rel?: string;
 }
