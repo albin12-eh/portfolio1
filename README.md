@@ -15,39 +15,39 @@ npm run preview  # preview the build
 
 ```
 .
-â”œâ”€â”€ index.html                 # Vite entry, loads Google Fonts + /src/main.tsx
-â”œâ”€â”€ package.json
-â”œâ”€â”€ vite.config.ts
-â”œâ”€â”€ tsconfig.json
-â”œâ”€â”€ tsconfig.node.json
-â””â”€â”€ src
-    â”œâ”€â”€ main.tsx               # React root
-    â”œâ”€â”€ App.tsx                # Composition: overlays + loader + sections
-    â”œâ”€â”€ index.css              # Design tokens (OKLCH) + all component styles
-    â”œâ”€â”€ data
-    â”‚   â””â”€â”€ content.ts         # ALL editable copy: bio, projects, timeline, socials
-    â”œâ”€â”€ hooks
-    â”‚   â”œâ”€â”€ useReveal.ts        # IntersectionObserver â†’ adds .in for scroll reveals
-    â”‚   â”œâ”€â”€ useTypewriter.ts    # Cycles phrases with type/delete effect
-    â”‚   â””â”€â”€ usePrefersReducedMotion.ts
-    â”œâ”€â”€ components
-    â”‚   â”œâ”€â”€ ConstellationBackground.tsx  # Canvas node-net, cursor-reactive
-    â”‚   â”œâ”€â”€ Overlays.tsx        # Grain + flicker + scanline sweep
-    â”‚   â”œâ”€â”€ Cursor.tsx          # Custom dot + lagging ring
-    â”‚   â”œâ”€â”€ ScrollProgress.tsx  # Top progress bar
-    â”‚   â”œâ”€â”€ Loader.tsx          # Fake boot sequence, gates hero animation
-    â”‚   â”œâ”€â”€ DecryptText.tsx     # Scramble-to-resolve heading effect
-    â”‚   â”œâ”€â”€ Nav.tsx             # Sticky nav + active section + mobile menu
-    â”‚   â”œâ”€â”€ MagneticButton.tsx  # Cursor-following button
-    â”‚   â”œâ”€â”€ Icons.tsx           # Inline SVG icon set (no dependency)
-    â”‚   â””â”€â”€ Footer.tsx
-    â””â”€â”€ sections
-        â”œâ”€â”€ Hero.tsx
-        â”œâ”€â”€ About.tsx
-        â”œâ”€â”€ Skills.tsx
-        â”œâ”€â”€ Work.tsx
-        â”œâ”€â”€ Path.tsx
-        â””â”€â”€ Contact.tsx
+index.html # Vite entry, loads Google Fonts + /src/main.tsx
+package.json
+vite.config.ts
+tsconfig.json
+tsconfig.node.json
+src
+main.tsx # React root
+App.tsx # Composition: overlays + loader + sections
+index.css # Design tokens (OKLCH) + all component styles
+data
+content.ts # ALL editable copy: bio, projects, timeline, socials
+hooks
+useReveal.ts # IntersectionObserver â†’ adds .in for scroll reveals
+useTypewriter.ts    # Cycles phrases with type/delete effect
+usePrefersReducedMotion.ts
+components
+ConstellationBackground.tsx  # Canvas node-net, cursor-reactive
+Overlays.tsx  # Grain + flicker + scanline sweep
+Cursor.tsx  # Custom dot + lagging ring
+ScrollProgress.tsx  # Top progress bar
+Loader.tsx # Fake boot sequence, gates hero animation
+DecryptText.tsx # Scramble-to-resolve heading effect
+Nav.tsx  # Sticky nav + active section + mobile menu
+MagneticButton.tsx  # Cursor-following button
+Icons.tsx           # Inline SVG icon set (no dependency)
+Footer.tsx
+ sections
+    Hero.tsx
+    About.tsx
+    Skills.tsx
+    Work.tsx
+    Path.tsx
+    Contact.tsx
 ```
 
 > Note on imports: `App.tsx` imports sections from `./sections/*` and components from `./components/*`. Place the section files under `src/sections/` and the rest under `src/components/` and `src/hooks/` as shown above.
